@@ -1,0 +1,18 @@
+# Ejemplo de unit systemd para teleclaude.
+# Copia a /etc/systemd/system/teleclaude.service (ajusta rutas y usuario),
+# luego: sudo systemctl daemon-reload && sudo systemctl enable --now teleclaude
+[Unit]
+Description=Teleclaude - bot de Telegram para Claude Code
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=carlos-fuentes
+WorkingDirectory=/home/carlos-fuentes/Documentos/teleclaude
+ExecStart=/home/carlos-fuentes/Documentos/teleclaude/.venv/bin/python teleclaude.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
